@@ -236,6 +236,8 @@ class DigestAuth(Auth):
 
         header_dict: dict[str, str] = {}
         for field in parse_http_list(fields):
+            if "=" not in field:
+                continue
             key, value = field.strip().split("=", 1)
             header_dict[key] = unquote(value)
 
