@@ -187,7 +187,7 @@ class URL:
         """
         host: str = self._uri_reference.host
 
-        if host.startswith("xn--"):
+        if any(label.startswith("xn--") for label in host.split(".")):
             host = idna.decode(host)
 
         return host

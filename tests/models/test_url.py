@@ -802,6 +802,17 @@ def test_url_invalid_idna_host():
     assert str(exc.value) == "Invalid IDNA hostname: '☃.com'"
 
 
+def test_url_idna_host_with_ascii_prefix():
+    # IDNA encoding is per-label; a hostname like www.xn--nxasmq6b.com has an
+    # ASCII first label and an IDNA-encoded second label.  url.host must decode
+    # all xn-- labels, not just hostnames whose first label starts with "xn--".
+    url = httpx.URL("http://www.xn--nxasmq6b.com")
+    assert url.host == "www.βόλοσ.com"
+
+    url = httpx.URL("http://sub.xn--fiqs8s.icom.museum")
+    assert url.host == "sub.中国.icom.museum"
+
+
 # Tests for IPv4 hostname support.
 
 
